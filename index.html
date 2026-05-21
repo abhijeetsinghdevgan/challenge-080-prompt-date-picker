@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chronos — Theme-Shifting Date Picker Playground</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-cosmic">
+
+    <!-- Ambient background effects -->
+    <div id="ambient-overlay"></div>
+    <div id="ambient-particles"></div>
+
+    <div class="container py-4 py-md-5">
+        <!-- Header -->
+        <header class="text-center mb-5 animate-fade-in">
+            <h1 class="display-4 fw-bold title-text">CHRONOS</h1>
+            <p class="lead subtitle-text">The Theme-Shifting Date Picker & Booking Playground</p>
+            <div class="divider mx-auto"></div>
+        </header>
+
+        <div class="row g-4 justify-content-center">
+            <!-- Sidebar: Controls & Options -->
+            <div class="col-lg-4">
+                <div class="control-card card shadow-lg p-4 h-100 animate-slide-in-left">
+                    <h4 class="mb-4 d-flex align-items-center">
+                        <i class="bi bi-sliders me-2 card-icon"></i> Control Panel
+                    </h4>
+
+                    <!-- Theme Switcher -->
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">Visual Theme</label>
+                        <div class="theme-grid">
+                            <button class="btn btn-theme active" data-theme="cosmic" id="btn-theme-cosmic">
+                                <i class="bi bi-rocket-takeoff me-1"></i> Cosmic Voyage
+                            </button>
+                            <button class="btn btn-theme" data-theme="cyberpunk" id="btn-theme-cyberpunk">
+                                <i class="bi bi-cpu me-1"></i> Cyberpunk Neon
+                            </button>
+                            <button class="btn btn-theme" data-theme="forest" id="btn-theme-forest">
+                                <i class="bi bi-tree me-1"></i> Mystic Forest
+                            </button>
+                            <button class="btn btn-theme" data-theme="luxury" id="btn-theme-luxury">
+                                <i class="bi bi-gem me-1"></i> Pure Luxury
+                            </button>
+                        </div>
+                    </div>
+
+                    <hr class="opacity-10 my-4">
+
+                    <!-- Calendar Modes -->
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">Date Selection Mode</label>
+                        <div class="btn-group w-100" role="group">
+                            <input type="radio" class="btn-check" name="selectionMode" id="mode-single" value="single" checked autocomplete="off">
+                            <label class="btn btn-outline-custom" for="mode-single">Single Date</label>
+
+                            <input type="radio" class="btn-check" name="selectionMode" id="mode-range" value="range" autocomplete="off">
+                            <label class="btn btn-outline-custom" for="mode-range">Date Range</label>
+                        </div>
+                    </div>
+
+                    <!-- Options / Boundaries -->
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">Configurations</label>
+                        
+                        <div class="form-check form-switch mb-3">
+                            <input class="form-check-input custom-switch" type="checkbox" role="switch" id="opt-disable-weekends">
+                            <label class="form-check-label" for="opt-disable-weekends">Disable Weekends</label>
+                        </div>
+
+                        <div class="form-check form-switch mb-3">
+                            <input class="form-check-input custom-switch" type="checkbox" role="switch" id="opt-limit-bounds" checked>
+                            <label class="form-check-label" for="opt-limit-bounds">Limit Bounds (Current + 6 Months)</label>
+                        </div>
+
+                        <div class="form-check form-switch mb-3">
+                            <input class="form-check-input custom-switch" type="checkbox" role="switch" id="opt-start-monday">
+                            <label class="form-check-label" for="opt-start-monday">Start Week on Monday</label>
+                        </div>
+                    </div>
+
+                    <div class="mt-auto pt-3">
+                        <div class="p-3 rounded alert-theme-info text-center border">
+                            <span id="theme-description-text">Welcome, Voyager. Adjust parameters to schedule your transit across the galaxy.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Area: Date Picker & Mock Application -->
+            <div class="col-lg-8 d-flex flex-column gap-4">
+                
+                <!-- Interactive Date Selector Trigger Area -->
+                <div class="datepicker-trigger-card card shadow-lg p-4 animate-slide-in-right">
+                    <h4 class="mb-3 d-flex align-items-center">
+                        <i class="bi bi-calendar3 me-2 card-icon"></i> Select Date(s)
+                    </h4>
+                    
+                    <div class="row g-3 align-items-end">
+                        <!-- Single Date Input Container -->
+                        <div class="col-12" id="input-container-single">
+                            <label for="single-date-input" class="form-label fw-medium text-muted">Target Date</label>
+                            <div class="input-group custom-input-group position-relative">
+                                <span class="input-group-text"><i class="bi bi-calendar-event"></i></span>
+                                <input type="text" id="single-date-input" class="form-control date-trigger-input" placeholder="Select date..." readonly>
+                                <button class="btn btn-clear" type="button" id="btn-clear-single" title="Clear selection"><i class="bi bi-x-lg"></i></button>
+                            </div>
+                        </div>
+
+                        <!-- Date Range Inputs (Departure / Return) -->
+                        <div class="col-12 d-none" id="input-container-range">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="range-start-input" class="form-label fw-medium text-muted" id="label-range-start">Departure Date</label>
+                                    <div class="input-group custom-input-group position-relative">
+                                        <span class="input-group-text"><i class="bi bi-calendar-plus"></i></span>
+                                        <input type="text" id="range-start-input" class="form-control date-trigger-input" placeholder="Select departure date..." readonly>
+                                        <button class="btn btn-clear" type="button" id="btn-clear-range" title="Clear selections"><i class="bi bi-x-lg"></i></button>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="range-end-input" class="form-label fw-medium text-muted" id="label-range-end">Return Date</label>
+                                    <div class="input-group custom-input-group position-relative">
+                                        <span class="input-group-text"><i class="bi bi-calendar-minus"></i></span>
+                                        <input type="text" id="range-end-input" class="form-control date-trigger-input" placeholder="Select return date..." readonly>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Custom Date Picker Dropdown Element (Absolute Positioned / Dynamic Overlay) -->
+                    <div id="chronos-datepicker" class="chronos-calendar-wrapper border shadow-2xl d-none">
+                        <!-- Calendar Header -->
+                        <div class="calendar-header d-flex align-items-center justify-content-between">
+                            <button class="btn btn-nav" id="btn-prev-month" title="Previous Month">
+                                <i class="bi bi-chevron-left"></i>
+                            </button>
+                            
+                            <div class="calendar-title d-flex align-items-center gap-2">
+                                <select id="select-month" class="form-select select-calendar"></select>
+                                <select id="select-year" class="form-select select-calendar"></select>
+                            </div>
+
+                            <button class="btn btn-nav" id="btn-next-month" title="Next Month">
+                                <i class="bi bi-chevron-right"></i>
+                            </button>
+                        </div>
+
+                        <div class="calendar-body">
+                            <!-- Presets Sidebar -->
+                            <div class="calendar-presets" id="calendar-presets-container">
+                                <!-- Generated Dynamically based on active theme -->
+                            </div>
+                            
+                            <!-- Calendar Month Days -->
+                            <div class="calendar-grid-container">
+                                <!-- Weekday headers (Sun - Sat) -->
+                                <div class="calendar-weekdays" id="calendar-weekdays-row"></div>
+                                <!-- Days items (1-31) -->
+                                <div class="calendar-days" id="calendar-days-grid"></div>
+                            </div>
+                        </div>
+
+                        <!-- Calendar Footer -->
+                        <div class="calendar-footer d-flex align-items-center justify-content-between">
+                            <span class="footer-hint" id="calendar-footer-hint">Please select a date</span>
+                            <div class="d-flex gap-2">
+                                <button class="btn btn-sm btn-calendar-action" id="btn-calendar-today">Today</button>
+                                <button class="btn btn-sm btn-calendar-close" id="btn-calendar-close">Close</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Showcase / Application Ticket Output Display -->
+                <div class="showcase-card card shadow-lg animate-slide-in-right delay-1">
+                    <div class="card-body p-0">
+                        <!-- Cosmic Theme Booking Ticket -->
+                        <div id="showcase-cosmic" class="showcase-view d-flex flex-column justify-content-between">
+                            <div class="cosmic-ticket-bg"></div>
+                            <div class="p-4 d-flex justify-content-between align-items-start border-bottom border-secondary border-opacity-25 relative-z">
+                                <div>
+                                    <span class="badge text-bg-primary cosmic-glow mb-2">GALACTIC CRUISES</span>
+                                    <h3 class="cosmic-title mb-1">INTERSTELLAR BOARDING PASS</h3>
+                                    <p class="text-secondary small mb-0">System: Kepler Space Station V</p>
+                                </div>
+                                <div class="text-end">
+                                    <div class="warp-core"></div>
+                                    <span class="small text-muted">WARP FACTOR</span>
+                                    <div class="fw-bold fs-5 text-info text-shadow-glow">8.7</div>
+                                </div>
+                            </div>
+
+                            <div class="p-4 relative-z">
+                                <div class="row g-4 text-center text-md-start">
+                                    <div class="col-md-5">
+                                        <div class="small text-muted">DEPARTURE SECTOR</div>
+                                        <div class="fw-bold fs-4 cosmic-highlight">SOL SYSTEM (EARTH)</div>
+                                        <div class="small text-info text-shadow-glow mt-1" id="ticket-cosmic-dep-date">PENDING SELECTION</div>
+                                        <div class="small text-muted mt-2">Orbital Alignment Coordinate: 48° N / 2.3° E</div>
+                                    </div>
+                                    <div class="col-md-2 d-flex align-items-center justify-content-center py-2">
+                                        <div class="ticket-connector-line">
+                                            <i class="bi bi-chevron-double-right text-info fs-4"></i>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-5 text-md-end">
+                                        <div class="small text-muted">DESTINATION COLONY</div>
+                                        <div class="fw-bold fs-4 cosmic-highlight">KEPLER-186F (CYGNUS)</div>
+                                        <div class="small text-info text-shadow-glow mt-1" id="ticket-cosmic-arr-date">PENDING SELECTION</div>
+                                        <div class="small text-muted mt-2">Transit Duration: ~18 Weeks (Warp-Speed)</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="p-4 bg-dark bg-opacity-40 border-top border-secondary border-opacity-25 d-flex flex-wrap justify-content-between align-items-center gap-3 relative-z">
+                                <div>
+                                    <div class="text-secondary small">Vessel Manifest ID</div>
+                                    <div class="font-monospace small text-white text-shadow-glow">KEPLER-929-COSMOS-X</div>
+                                </div>
+                                <div>
+                                    <div class="text-secondary small">Launch Coordinates</div>
+                                    <div class="font-monospace small text-white">X-34.88 // Y-92.42 // Z-11.04</div>
+                                </div>
+                                <div class="cosmic-barcode">
+                                    |||||| | |||| ||| || ||||| | |||
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Cyberpunk Theme Neural Schedule View -->
+                        <div id="showcase-cyberpunk" class="showcase-view d-none flex-column justify-content-between">
+                            <div class="cyberpunk-grid-bg"></div>
+                            <div class="p-4 border-bottom border-danger relative-z d-flex justify-content-between align-items-center">
+                                <div>
+                                    <span class="cyber-tag">SYS.UPLINK</span>
+                                    <h3 class="cyber-header font-monospace text-neon-pink">NEURAL INTERFACE REGISTER</h3>
+                                </div>
+                                <span class="cyber-glitch-badge">ONLINE</span>
+                            </div>
+
+                            <div class="p-4 relative-z font-monospace">
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <div class="text-neon-cyan small mb-1">> TARGET NEURON GROUP</div>
+                                        <div class="fs-5 text-white">AMYGDALA_SYNC_CORE</div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="text-neon-cyan small mb-1">> BANDWIDTH CAPACITY</div>
+                                        <div class="fs-5 text-white">4.8 GB/s (STABLE)</div>
+                                    </div>
+                                    <div class="col-12 mt-3">
+                                        <div class="cyber-terminal-panel">
+                                            <div class="terminal-bar">
+                                                <span class="dot red"></span>
+                                                <span class="dot yellow"></span>
+                                                <span class="dot green"></span>
+                                                <span class="terminal-title font-monospace ms-2 text-muted">terminal.log</span>
+                                            </div>
+                                            <div class="terminal-content">
+                                                <div class="line text-success">$ init_uplink_scheduler --force</div>
+                                                <div class="line text-muted">Checking network buffer... OK</div>
+                                                <div class="line" id="ticket-cyberpunk-dates">
+                                                    <span class="text-warning">[WAITING]</span> PLEASE CHOOSE SYNC DATES ON D-GRID.
+                                                </div>
+                                                <div class="line text-neon-cyan" id="ticket-cyberpunk-status">System ready. Select input.</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="p-4 border-top border-danger bg-black bg-opacity-70 d-flex flex-wrap justify-content-between align-items-center gap-3 relative-z font-monospace">
+                                <div class="text-neon-pink fs-6 font-bold">CRYPTO-SECURE ENCRYPTED SESSION</div>
+                                <div class="cyber-hacker-hash text-muted">SHA-256: 0b5f12...a8c88f</div>
+                            </div>
+                        </div>
+
+                        <!-- Enchanted Forest Theme Sanctuary Ritual View -->
+                        <div id="showcase-forest" class="showcase-view d-none flex-column justify-content-between">
+                            <div class="forest-leaf-particle"></div>
+                            <div class="p-4 text-center border-bottom border-success border-opacity-10 relative-z">
+                                <h3 class="forest-serif mb-1 text-leaf-green">The Druidic Circle Reservation</h3>
+                                <p class="text-muted fst-italic mb-0">Under the alignment of the Earth and Stars</p>
+                            </div>
+
+                            <div class="p-4 text-center relative-z forest-card-body">
+                                <div class="forest-ring-symbol mx-auto mb-3">
+                                    <i class="bi bi-shield-shaded fs-1 text-leaf-green opacity-40"></i>
+                                </div>
+                                <p class="lead forest-serif mb-2" id="ticket-forest-dates">Pending Oracle Consultation</p>
+                                <p class="small text-muted px-md-5">
+                                    Your retreat will be prepared inside the Whisperwood Sanctuary. Organic meals, herbal infusions, and nocturnal starlight meditations are included in the cycle of your stay.
+                                </p>
+                                <div class="d-flex justify-content-center gap-4 mt-3 text-muted small">
+                                    <div><i class="bi bi-moon-stars me-1 text-leaf-green"></i> Nocturnal Moon Rituals</div>
+                                    <div><i class="bi bi-droplet-half me-1 text-leaf-green"></i> Mystic Spring Baths</div>
+                                </div>
+                            </div>
+
+                            <div class="p-3 bg-forest-footer border-top border-success border-opacity-10 text-center relative-z">
+                                <span class="small text-success font-serif opacity-75">Blessed be your journey, traveler of the ancient paths.</span>
+                            </div>
+                        </div>
+
+                        <!-- Minimalist Luxury Theme Wellness Spa View -->
+                        <div id="showcase-luxury" class="showcase-view d-none flex-column justify-content-between">
+                            <div class="luxury-gradient-bg"></div>
+                            <div class="p-5 text-center relative-z">
+                                <div class="luxury-logo mb-3">A U R U M</div>
+                                <h4 class="luxury-title mb-4">WELLNESS SANCTUARY RESERVATION</h4>
+                                
+                                <div class="luxury-divider mx-auto mb-4"></div>
+                                
+                                <div class="row g-4 my-2">
+                                    <div class="col-md-6 border-end border-light border-opacity-10 text-md-end pe-md-4">
+                                        <div class="luxury-label">ARRIVAL SCHEDULE</div>
+                                        <div class="luxury-value" id="ticket-luxury-arrival">PENDING</div>
+                                        <div class="luxury-label mt-2">CHECK IN TIME</div>
+                                        <div class="luxury-value-sub">14:00 PM</div>
+                                    </div>
+                                    <div class="col-md-6 text-md-start ps-md-4">
+                                        <div class="luxury-label">DEPARTURE SCHEDULE</div>
+                                        <div class="luxury-value" id="ticket-luxury-departure">PENDING</div>
+                                        <div class="luxury-label mt-2">CHECK OUT TIME</div>
+                                        <div class="luxury-value-sub">11:00 AM</div>
+                                    </div>
+                                </div>
+
+                                <div class="mt-4 pt-2">
+                                    <div class="luxury-badge">SIGNATURE WELLNESS SUITE</div>
+                                </div>
+                            </div>
+                            
+                            <div class="p-3 border-top border-light border-opacity-10 text-center relative-z">
+                                <span class="luxury-footer-text">EXCLUSIVE REJUVENATION EXPERIENCE</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>

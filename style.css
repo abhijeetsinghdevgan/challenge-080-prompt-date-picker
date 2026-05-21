@@ -1,0 +1,1050 @@
+/* Google Fonts Import */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,500;0,700;1,400&family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700&family=Orbitron:wght@400;600;800&family=Share+Tech+Mono&display=swap');
+
+/* ==========================================================================
+   1. Dynamic Theme Variable Sets
+   ========================================================================== */
+:root {
+    --transition-speed: 0.3s;
+    --border-radius-custom: 12px;
+}
+
+/* Theme: Cosmic Voyage */
+.theme-cosmic {
+    --bg-gradient: radial-gradient(circle at 50% 50%, #0c1020 0%, #05070f 100%);
+    --card-bg: rgba(13, 19, 38, 0.75);
+    --card-border: rgba(56, 189, 248, 0.2);
+    --primary-color: #38bdf8;
+    --primary-glow: rgba(56, 189, 248, 0.4);
+    --secondary-color: #c084fc;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --font-heading: 'Orbitron', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --calendar-day-bg: rgba(30, 41, 59, 0.5);
+    --calendar-day-hover: rgba(56, 189, 248, 0.2);
+    --calendar-in-range: rgba(56, 189, 248, 0.1);
+    --calendar-border-style: 1px solid rgba(56, 189, 248, 0.15);
+    --panel-info-bg: rgba(56, 189, 248, 0.05);
+    --panel-info-border: rgba(56, 189, 248, 0.2);
+    --panel-info-text: #38bdf8;
+}
+
+/* Theme: Cyberpunk Neon */
+.theme-cyberpunk {
+    --bg-gradient: linear-gradient(135deg, #030712 0%, #090514 100%);
+    --card-bg: #09090b;
+    --card-border: #f43f5e;
+    --primary-color: #f43f5e;
+    --primary-glow: rgba(244, 63, 94, 0.6);
+    --secondary-color: #06b6d4;
+    --text-main: #ffffff;
+    --text-muted: #71717a;
+    --font-heading: 'Share Tech Mono', monospace;
+    --font-body: 'Share Tech Mono', monospace;
+    --calendar-day-bg: #141416;
+    --calendar-day-hover: #06b6d4;
+    --calendar-in-range: rgba(6, 182, 212, 0.15);
+    --calendar-border-style: 2px solid #27272a;
+    --panel-info-bg: rgba(244, 63, 94, 0.1);
+    --panel-info-border: #f43f5e;
+    --panel-info-text: #f43f5e;
+}
+
+/* Theme: Mystic Forest */
+.theme-forest {
+    --bg-gradient: radial-gradient(circle at top, #142211 0%, #070d06 100%);
+    --card-bg: rgba(18, 30, 16, 0.8);
+    --card-border: rgba(74, 117, 89, 0.3);
+    --primary-color: #22c55e;
+    --primary-glow: rgba(34, 197, 94, 0.35);
+    --secondary-color: #854d0e;
+    --text-main: #f0fdf4;
+    --text-muted: #86a38e;
+    --font-heading: 'Cinzel', serif;
+    --font-body: 'Inter', sans-serif;
+    --calendar-day-bg: rgba(28, 45, 25, 0.4);
+    --calendar-day-hover: rgba(34, 197, 94, 0.2);
+    --calendar-in-range: rgba(34, 197, 94, 0.08);
+    --calendar-border-style: 1px solid rgba(74, 117, 89, 0.2);
+    --panel-info-bg: rgba(34, 197, 94, 0.05);
+    --panel-info-border: rgba(34, 197, 94, 0.2);
+    --panel-info-text: #4ade80;
+}
+
+/* Theme: Pure Luxury */
+.theme-luxury {
+    --bg-gradient: linear-gradient(135deg, #f7f6f3 0%, #e8e6e0 100%);
+    --card-bg: #ffffff;
+    --card-border: rgba(212, 175, 55, 0.25);
+    --primary-color: #c5a059;
+    --primary-glow: rgba(197, 160, 89, 0.2);
+    --secondary-color: #1a1a1a;
+    --text-main: #1f1e1c;
+    --text-muted: #7c7a75;
+    --font-heading: 'Cormorant Garamond', serif;
+    --font-body: 'Montserrat', sans-serif;
+    --calendar-day-bg: #faf9f6;
+    --calendar-day-hover: #1a1a1a;
+    --calendar-in-range: rgba(197, 160, 89, 0.06);
+    --calendar-border-style: 1px solid rgba(212, 175, 55, 0.15);
+    --panel-info-bg: rgba(197, 160, 89, 0.04);
+    --panel-info-border: rgba(197, 160, 89, 0.25);
+    --panel-info-text: #96743c;
+}
+
+/* ==========================================================================
+   2. Global Styling & Transitions
+   ========================================================================== */
+body {
+    background: var(--bg-gradient);
+    color: var(--text-main);
+    font-family: var(--font-body);
+    min-height: 100vh;
+    transition: background var(--transition-speed) ease, color var(--transition-speed) ease;
+    overflow-x: hidden;
+    position: relative;
+}
+
+h1, h2, h3, h4, h5, h6, .title-text {
+    font-family: var(--font-heading);
+    letter-spacing: 1px;
+}
+
+.divider {
+    height: 3px;
+    width: 60px;
+    background: var(--primary-color);
+    box-shadow: 0 0 10px var(--primary-glow);
+    transition: background var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+    margin-top: 15px;
+    border-radius: 2px;
+}
+
+.card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--border-radius-custom);
+    backdrop-filter: blur(10px);
+    transition: all var(--transition-speed) cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-icon {
+    color: var(--primary-color);
+    text-shadow: 0 0 5px var(--primary-glow);
+}
+
+/* Custom buttons */
+.btn-theme {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: var(--text-muted);
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    padding: 10px 12px;
+    text-align: left;
+    transition: all 0.2s ease;
+    border-radius: 8px;
+}
+
+.btn-theme:hover {
+    background: rgba(255, 255, 255, 0.07);
+    color: var(--text-main);
+}
+
+.btn-theme.active {
+    background: var(--primary-color);
+    color: #000;
+    font-weight: 600;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 12px var(--primary-glow);
+}
+
+/* In luxury theme active button text is white for dark contrast */
+.theme-luxury .btn-theme.active {
+    color: #ffffff;
+    background: var(--secondary-color);
+    border-color: var(--secondary-color);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+.theme-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+/* Custom switches & inputs */
+.form-check-input:checked {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    box-shadow: 0 0 8px var(--primary-glow);
+}
+
+.custom-switch {
+    cursor: pointer;
+}
+
+.btn-outline-custom {
+    border: 1px solid var(--primary-color);
+    color: var(--primary-color);
+    transition: all 0.2s ease;
+    font-family: var(--font-body);
+}
+
+.btn-outline-custom:hover {
+    background: var(--primary-color);
+    color: #000;
+    box-shadow: 0 0 10px var(--primary-glow);
+}
+
+.theme-luxury .btn-outline-custom:hover {
+    color: #ffffff;
+    background: var(--secondary-color);
+}
+
+.btn-check:checked + .btn-outline-custom {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: #000;
+    box-shadow: 0 0 12px var(--primary-glow);
+}
+
+.theme-luxury .btn-check:checked + .btn-outline-custom {
+    color: #ffffff;
+    background-color: var(--secondary-color);
+    border-color: var(--secondary-color);
+}
+
+.alert-theme-info {
+    background-color: var(--panel-info-bg);
+    border-color: var(--panel-info-border);
+    color: var(--panel-info-text);
+    transition: all var(--transition-speed) ease;
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+/* Input triggers */
+.custom-input-group {
+    background: rgba(0,0,0,0.2);
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.theme-luxury .custom-input-group {
+    background: #faf9f6;
+}
+
+.custom-input-group:focus-within {
+    box-shadow: 0 0 10px var(--primary-glow);
+    border-color: var(--primary-color);
+}
+
+.custom-input-group .input-group-text {
+    background: transparent;
+    border: none;
+    color: var(--primary-color);
+}
+
+.custom-input-group .form-control {
+    background: transparent;
+    border: none;
+    color: var(--text-main);
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    padding: 12px;
+}
+
+.custom-input-group .form-control:focus {
+    box-shadow: none;
+}
+
+.btn-clear {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    transition: color 0.2s ease;
+}
+
+.btn-clear:hover {
+    color: var(--primary-color);
+}
+
+/* ==========================================================================
+   3. Custom Chronos Date Picker Dropdown styling
+   ========================================================================== */
+.chronos-calendar-wrapper {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    width: 100%;
+    max-width: 600px;
+    z-index: 1050;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border) !important;
+    border-radius: 12px;
+    padding: 20px;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    animation: dropdown-fade-in 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    transform-origin: top center;
+}
+
+.theme-luxury .chronos-calendar-wrapper {
+    box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+}
+
+@keyframes dropdown-fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(-8px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Calendar Header */
+.calendar-header {
+    padding-bottom: 12px;
+    border-bottom: var(--calendar-border-style);
+}
+
+.btn-nav {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: var(--text-main);
+    border-radius: 8px;
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.theme-luxury .btn-nav {
+    background: #faf9f6;
+    border: 1px solid rgba(0,0,0,0.05);
+    color: #1a1a1a;
+}
+
+.btn-nav:hover {
+    background: var(--primary-color);
+    color: #000;
+    box-shadow: 0 0 8px var(--primary-glow);
+}
+
+.theme-luxury .btn-nav:hover {
+    background: var(--secondary-color);
+    color: #ffffff;
+    box-shadow: none;
+}
+
+.select-calendar {
+    background-color: rgba(0,0,0,0.25) !important;
+    color: var(--text-main) !important;
+    border: 1px solid rgba(255,255,255,0.1) !important;
+    font-family: var(--font-heading);
+    font-size: 0.95rem;
+    padding: 6px 36px 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.theme-luxury .select-calendar {
+    background-color: #faf9f6 !important;
+    color: #1a1a1a !important;
+    border: 1px solid rgba(0,0,0,0.1) !important;
+    font-family: var(--font-heading);
+    font-weight: 500;
+}
+
+.select-calendar:focus {
+    border-color: var(--primary-color) !important;
+    box-shadow: 0 0 5px var(--primary-glow);
+}
+
+/* Calendar Body Layout (Split Side panel and Days grid) */
+.calendar-body {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 20px;
+}
+
+@media (max-width: 576px) {
+    .calendar-body {
+        grid-template-columns: 1fr;
+    }
+    .calendar-presets {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        border-right: none !important;
+        border-bottom: var(--calendar-border-style);
+        padding-bottom: 12px;
+        padding-right: 0 !important;
+    }
+}
+
+/* Sidebar Presets */
+.calendar-presets {
+    border-right: var(--calendar-border-style);
+    padding-right: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.btn-preset {
+    background: transparent;
+    border: none;
+    text-align: left;
+    padding: 6px 10px;
+    border-radius: 6px;
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    transition: all 0.2s ease;
+    width: 100%;
+}
+
+.btn-preset:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--primary-color);
+}
+
+.theme-luxury .btn-preset:hover {
+    background: rgba(0, 0, 0, 0.04);
+}
+
+.btn-preset.active {
+    background: var(--panel-info-bg);
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+/* Days Grid Layout */
+.calendar-grid-container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.calendar-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    font-weight: bold;
+    font-size: 0.8rem;
+    color: var(--primary-color);
+    font-family: var(--font-heading);
+}
+
+.calendar-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+}
+
+/* Individual Calendar Day */
+.day {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    border-radius: 6px;
+    background: var(--calendar-day-bg);
+    border: 1px solid transparent;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+    color: var(--text-main);
+}
+
+.day:hover {
+    background: var(--calendar-day-hover);
+    color: #ffffff;
+    box-shadow: 0 0 8px var(--primary-glow);
+    transform: scale(1.05);
+}
+
+.theme-luxury .day:hover {
+    color: #ffffff;
+    background: var(--secondary-color);
+    box-shadow: none;
+}
+
+.day.other-month {
+    opacity: 0.25;
+}
+
+.day.today {
+    border: 1px solid var(--primary-color);
+    box-shadow: inset 0 0 4px var(--primary-glow);
+    font-weight: bold;
+}
+
+.day.disabled {
+    opacity: 0.15 !important;
+    pointer-events: none;
+    text-decoration: line-through;
+}
+
+/* Range highlights */
+.day.selected {
+    background: var(--primary-color) !important;
+    color: #000000 !important;
+    font-weight: bold;
+    box-shadow: 0 0 10px var(--primary-glow);
+    border-radius: 6px;
+}
+
+.theme-luxury .day.selected {
+    background: var(--primary-color) !important;
+    color: #ffffff !important;
+    box-shadow: none;
+}
+
+.day.in-range {
+    background: var(--calendar-in-range) !important;
+    border-radius: 0;
+}
+
+.day.range-start {
+    border-top-left-radius: 6px;
+    border-bottom-left-radius: 6px;
+    background: var(--primary-color) !important;
+    color: #000 !important;
+    font-weight: bold;
+}
+
+.theme-luxury .day.range-start {
+    color: #fff !important;
+}
+
+.day.range-end {
+    border-top-right-radius: 6px;
+    border-bottom-right-radius: 6px;
+    background: var(--primary-color) !important;
+    color: #000 !important;
+    font-weight: bold;
+}
+
+.theme-luxury .day.range-end {
+    color: #fff !important;
+}
+
+.day.hover-range {
+    background: var(--calendar-in-range) !important;
+    opacity: 0.85;
+}
+
+/* Calendar Footer */
+.calendar-footer {
+    padding-top: 12px;
+    border-top: var(--calendar-border-style);
+    font-size: 0.8rem;
+}
+
+.footer-hint {
+    color: var(--text-muted);
+}
+
+.btn-calendar-action {
+    background: transparent;
+    border: 1px solid var(--primary-color);
+    color: var(--primary-color);
+    font-size: 0.75rem;
+    padding: 4px 10px;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+}
+
+.btn-calendar-action:hover {
+    background: var(--primary-color);
+    color: #000;
+}
+
+.theme-luxury .btn-calendar-action:hover {
+    background: var(--secondary-color);
+    border-color: var(--secondary-color);
+    color: #fff;
+}
+
+.btn-calendar-close {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: var(--text-main);
+    font-size: 0.75rem;
+    padding: 4px 10px;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+}
+
+.theme-luxury .btn-calendar-close {
+    background: #1a1a1a;
+    color: #ffffff;
+    border: none;
+}
+
+.btn-calendar-close:hover {
+    background: rgba(255,255,255,0.12);
+}
+
+/* ==========================================================================
+   4. Themed Showcase Views
+   ========================================================================== */
+.showcase-card {
+    min-height: 380px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.showcase-view {
+    position: relative;
+    flex-grow: 1;
+    min-height: 380px;
+    transition: opacity 0.4s ease;
+}
+
+.relative-z {
+    position: relative;
+    z-index: 10;
+}
+
+/* 4A. COSMIC THEME SHOWCASE */
+#showcase-cosmic {
+    background: #060913;
+    color: #e2e8f0;
+}
+
+.cosmic-ticket-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(rgba(56, 189, 248, 0.08) 1px, transparent 1px),
+        radial-gradient(rgba(192, 132, 252, 0.05) 1px, transparent 1px);
+    background-size: 32px 32px;
+    background-position: 0 0, 16px 16px;
+    opacity: 0.75;
+}
+
+.cosmic-title {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 800;
+    color: #ffffff;
+    text-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
+    font-size: 1.6rem;
+}
+
+.cosmic-highlight {
+    font-family: 'Orbitron', sans-serif;
+    color: #ffffff;
+    text-shadow: 0 0 8px rgba(192, 132, 252, 0.4);
+}
+
+.text-shadow-glow {
+    text-shadow: 0 0 8px var(--primary-glow);
+}
+
+.warp-core {
+    width: 24px;
+    height: 24px;
+    background: radial-gradient(circle, #38bdf8 20%, #c084fc 70%);
+    border-radius: 50%;
+    margin-left: auto;
+    margin-bottom: 4px;
+    box-shadow: 0 0 12px #38bdf8;
+    animation: warp-pulse 1.5s infinite alternate ease-in-out;
+}
+
+@keyframes warp-pulse {
+    0% {
+        transform: scale(0.9);
+        box-shadow: 0 0 8px #38bdf8;
+    }
+    100% {
+        transform: scale(1.15);
+        box-shadow: 0 0 20px #c084fc;
+    }
+}
+
+.ticket-connector-line {
+    width: 100%;
+    max-width: 120px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--primary-color), transparent);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cosmic-barcode {
+    font-size: 1.1rem;
+    font-family: 'Courier New', Courier, monospace;
+    letter-spacing: -2px;
+    color: var(--primary-color);
+    opacity: 0.7;
+}
+
+/* 4B. CYBERPUNK THEME SHOWCASE */
+#showcase-cyberpunk {
+    background: #020204;
+    border: 1px solid #f43f5e;
+}
+
+.cyberpunk-grid-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        linear-gradient(rgba(6, 182, 212, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(6, 182, 212, 0.05) 1px, transparent 1px);
+    background-size: 25px 25px;
+}
+
+.cyber-tag {
+    background: #f43f5e;
+    color: #000;
+    font-family: 'Share Tech Mono', monospace;
+    font-weight: bold;
+    font-size: 0.75rem;
+    padding: 3px 6px;
+    letter-spacing: 1px;
+}
+
+.cyber-header {
+    font-weight: 800;
+    font-size: 1.4rem;
+    text-shadow: 2px 2px 0px rgba(6, 182, 212, 0.5);
+}
+
+.text-neon-pink {
+    color: #f43f5e;
+}
+
+.text-neon-cyan {
+    color: #06b6d4;
+}
+
+.cyber-glitch-badge {
+    border: 1px solid #06b6d4;
+    color: #06b6d4;
+    padding: 4px 10px;
+    font-size: 0.8rem;
+    letter-spacing: 1.5px;
+    font-family: 'Share Tech Mono', monospace;
+    animation: cyber-blink 1s infinite alternate steps(2);
+    box-shadow: 0 0 6px rgba(6, 182, 212, 0.2);
+}
+
+@keyframes cyber-blink {
+    0% { opacity: 0.2; }
+    100% { opacity: 1; }
+}
+
+.cyber-terminal-panel {
+    background: rgba(10, 10, 15, 0.85);
+    border: 1px solid #27272a;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.terminal-bar {
+    background: #18181b;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid #27272a;
+}
+
+.terminal-bar .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 6px;
+    display: inline-block;
+}
+
+.terminal-bar .dot.red { background: #f43f5e; }
+.terminal-bar .dot.yellow { background: #eab308; }
+.terminal-bar .dot.green { background: #22c55e; }
+
+.terminal-content {
+    padding: 15px;
+    min-height: 120px;
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+
+.cyber-hacker-hash {
+    font-size: 0.75rem;
+}
+
+/* 4C. MYSTIC FOREST THEME SHOWCASE */
+#showcase-forest {
+    background: linear-gradient(180deg, #102213 0%, #060c07 100%);
+    color: #ecfdf5;
+}
+
+.forest-serif {
+    font-family: 'Cinzel', serif;
+}
+
+.text-leaf-green {
+    color: #4ade80;
+    text-shadow: 0 0 8px rgba(74, 222, 128, 0.2);
+}
+
+.forest-ring-symbol {
+    width: 65px;
+    height: 65px;
+    border: 1px solid rgba(74, 222, 128, 0.25);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: ring-swivel 6s infinite linear;
+}
+
+@keyframes ring-swivel {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.forest-card-body {
+    background: radial-gradient(circle, rgba(34, 197, 94, 0.03) 0%, transparent 80%);
+}
+
+.bg-forest-footer {
+    background-color: rgba(0,0,0,0.25);
+}
+
+/* Leaf particle effect style */
+.forest-leaf-particle {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    background-image: 
+        radial-gradient(circle at 10% 20%, rgba(74, 222, 128, 0.05) 8px, transparent 12px),
+        radial-gradient(circle at 80% 60%, rgba(74, 222, 128, 0.05) 12px, transparent 16px);
+    background-repeat: repeat;
+    background-size: 200px 200px;
+    opacity: 0.5;
+}
+
+/* 4D. PURE LUXURY THEME SHOWCASE */
+#showcase-luxury {
+    background: #faf9f6;
+    color: #1a1a1a;
+    border: 1px solid rgba(197, 160, 89, 0.2);
+}
+
+.luxury-gradient-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 50% 10%, rgba(197, 160, 89, 0.06) 0%, transparent 60%);
+}
+
+.luxury-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: 1.8rem;
+    letter-spacing: 6px;
+    color: #1a1a1a;
+}
+
+.luxury-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+    font-size: 0.75rem;
+    letter-spacing: 3px;
+    color: #7c7a75;
+}
+
+.luxury-divider {
+    width: 40px;
+    height: 1px;
+    background: #c5a059;
+}
+
+.luxury-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    color: #a3a19c;
+    margin-bottom: 6px;
+}
+
+.luxury-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    font-size: 1.4rem;
+    color: #1a1a1a;
+    line-height: 1.2;
+}
+
+.luxury-value-sub {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+    font-size: 0.75rem;
+    color: #7c7a75;
+}
+
+.luxury-badge {
+    border: 1px solid rgba(197, 160, 89, 0.3);
+    color: #96743c;
+    display: inline-block;
+    padding: 6px 16px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    font-weight: 500;
+    background: rgba(197, 160, 89, 0.04);
+}
+
+.luxury-footer-text {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.62rem;
+    letter-spacing: 3px;
+    color: #9c9a94;
+    font-weight: 500;
+}
+
+/* ==========================================================================
+   5. Dynamic Background Effects
+   ========================================================================== */
+#ambient-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: -2;
+    transition: background 0.8s ease;
+}
+
+/* Background overlay adjustments per theme */
+.theme-cosmic #ambient-overlay {
+    background: radial-gradient(circle at 10% 20%, rgba(56, 189, 248, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(192, 132, 252, 0.04) 0%, transparent 40%);
+}
+
+.theme-cyberpunk #ambient-overlay {
+    background: radial-gradient(circle at 0% 0%, rgba(6, 182, 212, 0.04) 0%, transparent 40%),
+                radial-gradient(circle at 100% 100%, rgba(244, 63, 94, 0.05) 0%, transparent 40%);
+}
+
+.theme-forest #ambient-overlay {
+    background: radial-gradient(circle at 50% 0%, rgba(34, 197, 94, 0.05) 0%, transparent 50%);
+}
+
+.theme-luxury #ambient-overlay {
+    background: none;
+}
+
+#ambient-particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: -1;
+    overflow: hidden;
+}
+
+/* Star/Dust particles layout for Space & Forest */
+.ambient-particle {
+    position: absolute;
+    border-radius: 50%;
+    background-color: var(--primary-color);
+    box-shadow: 0 0 10px var(--primary-glow);
+    opacity: 0;
+    animation: particle-rise 15s infinite linear;
+}
+
+@keyframes particle-rise {
+    0% {
+        transform: translateY(105vh) scale(0.5);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.6;
+    }
+    90% {
+        opacity: 0.6;
+    }
+    100% {
+        transform: translateY(-5vh) scale(1.2);
+        opacity: 0;
+    }
+}
+
+/* ==========================================================================
+   6. Keyframe Animations
+   ========================================================================== */
+.animate-fade-in {
+    animation: fade-in 0.8s ease forwards;
+}
+
+.animate-slide-in-left {
+    animation: slide-in-left 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-slide-in-right {
+    animation: slide-in-right 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.delay-1 {
+    animation-delay: 0.15s;
+}
+
+@keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slide-in-left {
+    from {
+        opacity: 0;
+        transform: translateX(-40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slide-in-right {
+    from {
+        opacity: 0;
+        transform: translateX(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
