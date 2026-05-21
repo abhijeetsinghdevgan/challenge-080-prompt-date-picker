@@ -1,5 +1,7 @@
 # Chronos — Theme-Shifting Date Picker Playground
 
+### 🔗 Live Demo: [https://abhijeetsinghdevgan.github.io/challenge-080-prompt-date-picker/](https://abhijeetsinghdevgan.github.io/challenge-080-prompt-date-picker/)
+
 **Chronos** is a bespoke, interactive custom Date Picker playground designed with HTML, custom CSS, and Vanilla JavaScript, integrated with Bootstrap 5. 
 
 Instead of a generic system calendar input, Chronos features a custom calendar engine that shifts its visual themes and features dynamically based on user selection—demonstrating how a single date picker component can be styled for completely different vibes and application context.
